@@ -26,3 +26,6 @@ captures/
 output-metadata.json
 
 apk/
+# Local benchmark outputs
+/benchmark-results/
+/benchmark/__pycache__/

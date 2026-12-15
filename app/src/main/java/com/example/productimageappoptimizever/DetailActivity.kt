@@ -1,8 +1,8 @@
 package com.example.productimageappoptimizever
 
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.appcompat.app.AppCompatActivity
-import coil.load
 import com.example.productimageappoptimizever.databinding.ActivityDetailBinding
 
 class DetailActivity : AppCompatActivity() {
@@ -11,10 +11,13 @@ class DetailActivity : AppCompatActivity() {
         val binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.ivDetail.load(intent.getStringExtra("url")) {
-            placeholder(android.R.drawable.ic_menu_gallery)
-            error(android.R.drawable.ic_dialog_alert)
-            crossfade(true)
-        }
+        binding.ivDetail.loadMeasuredImage(
+            url = intent.getStringExtra(BenchmarkIntent.EXTRA_IMAGE_URL),
+            imageId = intent.getIntExtra(BenchmarkIntent.EXTRA_IMAGE_ID, -1),
+            runId = BenchmarkIntent.readRunId(intent),
+            scope = "detail",
+            screenStart = SystemClock.elapsedRealtime(),
+            enableCrossfade = true
+        )
     }
 }
