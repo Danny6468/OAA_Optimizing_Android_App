@@ -13,11 +13,13 @@ import java.util.concurrent.TimeUnit
 class App : Application(), ImageLoaderFactory {
     override fun newImageLoader(): ImageLoader = ImageLoader.Builder(this)
         .okHttpClient(createHttpClient())
+        // L1 Memory Cache: tai su dung ket qua anh, gioi han 25% ngan sach heap.
         .memoryCache {
             MemoryCache.Builder(this)
                 .maxSizePercent(MEMORY_CACHE_FRACTION)
                 .build()
         }
+        // L2 Disk Cache: giu du lieu nguon da tai, toi da 100 MiB.
         .diskCache {
             DiskCache.Builder()
                 .directory(cacheDir.resolve("image_cache"))
@@ -29,11 +31,12 @@ class App : Application(), ImageLoaderFactory {
         })
         .memoryCachePolicy(CachePolicy.ENABLED)
         .diskCachePolicy(CachePolicy.ENABLED)
-        // Keep cached images available offline for the benchmark; see README for trade-offs.
+        // TC05: bo qua HTTP cache headers de demo offline; co nguy co anh cu.
         .respectCacheHeaders(false)
         .build()
 
     private fun createHttpClient(): OkHttpClient = OkHttpClient.Builder()
+        // Tag la metadata cuc bo, lien ket HTTP call voi dung request anh.
         .eventListenerFactory { call ->
             HttpMetrics(call.request().tag(MetricListener::class.java))
         }

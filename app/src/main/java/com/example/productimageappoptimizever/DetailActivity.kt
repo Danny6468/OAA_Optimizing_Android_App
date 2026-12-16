@@ -17,6 +17,7 @@ class DetailActivity : AppCompatActivity() {
             runId = BenchmarkIntent.readRunId(intent),
             scope = "detail",
             screenStart = SystemClock.elapsedRealtime(),
+            // Crossfade chi bat o detail, khong tang animation tren danh sach.
             enableCrossfade = true
         )
     }
